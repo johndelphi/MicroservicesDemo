@@ -1,0 +1,35 @@
+@ProductService_HostAddress = http://localhost:5125
+
+### Get all products
+GET {{ProductService_HostAddress}}/api/products
+Accept: application/json
+
+### Get product by ID
+GET {{ProductService_HostAddress}}/api/products/1
+Accept: application/json
+
+### Create new product
+POST {{ProductService_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Monitor",
+  "description": "4K Gaming Monitor",
+  "price": 599.99,
+  "stock": 30
+}
+
+### Update product
+PUT {{ProductService_HostAddress}}/api/products/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Laptop",
+  "description": "Updated Gaming Laptop",
+  "price": 1299.99,
+  "stock": 45
+}
+
+### Delete product
+DELETE {{ProductService_HostAddress}}/api/products/1
