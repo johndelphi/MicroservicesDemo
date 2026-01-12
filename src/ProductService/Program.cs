@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using ProductService.Data;
 using ProductService.Models;
 using ProductService.Endpoints;
+using ProductService.Repositories;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,14 +11,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-//Add DbContext
-builder.Services.AddScoped<ProductDbContext>(serviceProvider =>
-{
-    var optionsBuilder = new DbContextOptionsBuilder<ProductDbContext>();
-    optionsBuilder.UseSqlServer(connectionString);
-    return new ProductDbContext(optionsBuilder.Options);
-});
+// Add DbContext
+builder.Services.AddDbContext<ProductDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
 var app = builder.Build();
 
